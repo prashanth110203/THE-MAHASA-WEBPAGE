@@ -1,0 +1,238 @@
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 160px 24px 80px;
+  overflow: hidden;
+}
+
+.heroGlow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.05), transparent 70%);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 24px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  margin-bottom: 32px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.heroContent h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.heroContent p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 650px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+.heroCta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+
+/* Dashboard Mockup */
+.mockupContainer {
+  margin-top: 60px;
+  position: relative;
+  padding: 0 24px;
+  animation: float 6s ease-in-out infinite, fadeInUp 0.8s ease 0.4s both;
+}
+
+.mockupWindow {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 80px rgba(59, 130, 246, 0.15);
+  overflow: hidden;
+}
+
+.mockupHeader {
+  height: 40px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 6px;
+}
+
+.mockupDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+
+.mockupDot:nth-child(2) { background: #ffbd2e; }
+.mockupDot:nth-child(3) { background: #27c93f; }
+
+.mockupBody {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 32px;
+  min-height: 400px;
+}
+
+.mockupSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mockupBlock {
+  height: 32px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+}
+
+.mockupBlock.active {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.mockupMain {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.mockupCard {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  padding: 24px;
+}
+
+.mockupCard.large {
+  grid-column: 1 / -1;
+  height: 200px;
+}
+
+/* Features */
+.featuresSection {
+  background: var(--bg-secondary);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.featureCard {
+  background: var(--bg-glass);
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-glass);
+  transition: all 0.3s ease;
+}
+
+.featureCard:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(59, 130, 246, 0.2);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+}
+
+.featureIcon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.featureCard h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.featureCard p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* CTA */
+.ctaSection {
+  padding: 120px 0;
+  text-align: center;
+}
+
+.ctaBox {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.05));
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius-2xl);
+}
+
+.ctaBox h2 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.ctaBox p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 992px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mockupBody {
+    grid-template-columns: 1fr;
+  }
+  .mockupSidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+}

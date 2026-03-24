@@ -1,0 +1,204 @@
+.homeContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroTitle {
+  font-family: 'Eudoxus Sans', sans-serif;
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin-bottom: 48px;
+  color: #000;
+}
+
+.newsletterSection {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #222;
+  margin-bottom: 80px;
+  max-width: 600px;
+}
+
+.newsletterSection p {
+  margin-bottom: 24px;
+}
+
+.subscribeForm {
+  display: flex;
+  gap: 12px;
+  margin: 32px 0 24px;
+}
+
+.subscribeForm input {
+  flex: 1;
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  outline: none;
+  background: var(--bg-primary);
+  font-family: inherit;
+}
+
+.subscribeForm input:focus {
+  border-color: #000;
+}
+
+.subscribeBtn {
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 18px 36px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.subscribeBtn:hover {
+  opacity: 0.85;
+}
+
+.stats {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.stats strong {
+  font-size: 1.3rem;
+  color: #000;
+}
+
+.section {
+  margin-bottom: 80px;
+}
+
+.sectionHeader {
+  font-family: 'Eudoxus Sans', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #000;
+  letter-spacing: -0.02em;
+}
+
+.textLink {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 1.05rem;
+  display: inline-block;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+
+.textLink:hover {
+  color: #000;
+}
+
+.guideList {
+  display: flex;
+  flex-direction: column;
+}
+
+.guideCard {
+  display: block;
+  padding: 32px 0;
+  border-top: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.guideCard:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.guideCard:hover {
+  opacity: 0.5;
+}
+
+.guideCard h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  margin-bottom: 12px;
+}
+
+.guideCard p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 650px;
+}
+
+.pillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.pill {
+  padding: 16px 32px;
+  background: #fff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #000;
+  transition: all 0.2s ease;
+}
+
+.pill:hover {
+  background: #fafafa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.footer {
+  margin-top: 60px;
+  padding-top: 80px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.socialLink {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #000;
+}
+
+.socialLink:hover {
+  opacity: 0.5;
+}
+
+.copyright {
+  margin-top: 60px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.logoName {
+  font-family: 'Eudoxus Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-top: 12px;
+  color: #000;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 600px) {
+  .subscribeForm {
+    flex-direction: column;
+  }
+}
