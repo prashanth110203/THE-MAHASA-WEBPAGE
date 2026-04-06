@@ -1,0 +1,63 @@
+.container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.content {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.imagePlaceholder {
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 24px;
+}
+
+.highlightPink {
+  background: linear-gradient(180deg, transparent 50%, #FF66A1 50%);
+  padding: 0 4px;
+  display: inline-block;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: #555;
+  margin-bottom: 48px;
+  line-height: 1.5;
+}
+
+.homeBtn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #E6E6E6;
+  border: 1.5px solid #333;
+  box-shadow: 4px 4px 0px #333; /* Brutalist shadow */
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.homeBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #333;
+}
+
+.homeBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #333;
+}

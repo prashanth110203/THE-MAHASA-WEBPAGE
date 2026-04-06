@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Newsletter from "../components/Newsletter";
 
 export default function Home() {
   return (
@@ -23,28 +24,7 @@ export default function Home() {
         </p>
         
         <div style={{ marginTop: '48px' }}>
-          <p className="descriptionText" style={{ fontSize: '1.1rem', color: '#555', marginBottom: '12px' }}>
-            You can subscribe below to get access to <strong>THE MAHASA Letter</strong>
-          </p>
-          <form className="subscribeForm" style={{ display: 'flex', gap: '8px', maxWidth: '440px', background: '#f5f5f5', padding: '4px', borderRadius: '4px', border: '1px solid #ddd' }}>
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
-              className="emailInput" 
-              style={{ flex: 1, border: 'none', background: 'transparent', padding: '12px', fontSize: '1rem', outline: 'none', color: '#666' }}
-              required 
-            />
-            <button 
-              type="submit" 
-              className="subscribeBtn" 
-              style={{ background: '#e0e0e0', color: '#333', border: '1px solid #999', borderRadius: '2px', padding: '8px 20px', fontSize: '0.95rem', fontWeight: '600', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.8)', cursor: 'pointer' }}
-            >
-              Subscribe
-            </button>
-          </form>
-          <div style={{ marginTop: '16px', color: '#145DD1', fontWeight: '700', fontSize: '1.2rem' }}>
-            500+ <span style={{ color: '#888', fontWeight: '400', fontSize: '1.1rem' }}>career-defining frameworks shared since 2022</span>
-          </div>
+          <Newsletter variant="inline" />
         </div>
       </section>
 
@@ -67,31 +47,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Podcast Section */}
-      <section className="podcastSection" style={{ marginTop: '80px' }}>
-        <h3 style={{ fontSize: '1.2rem', color: '#888', textTransform: 'none', marginBottom: '24px', fontWeight: '600' }}>Listen to my podcast</h3>
-        
-        <div style={{ background: '#121212', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', gap: '20px', maxWidth: '600px', color: '#fff' }}>
-          <div style={{ width: '80px', height: '80px', background: '#145DD1', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-             <img src="/logo.png" alt="Podcast" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          </div>
-          <div style={{ flex: 1 }}>
-            <h4 style={{ fontSize: '1.1rem', marginBottom: '4px', color: '#fff' }}>Modern Domain Mastery for the AI Age</h4>
-            <div style={{ fontSize: '0.85rem', color: '#888', display: 'flex', gap: '12px' }}>
-              <span>Mar 24 · THE MAHASA Podcast</span>
-            </div>
-            <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <button style={{ background: '#333', border: 'none', color: '#fff', padding: '4px 12px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '700' }}>Preview</button>
-              <div style={{ display: 'flex', gap: '12px', marginLeft: 'auto', alignItems: 'center' }}>
-                 <svg width="24" height="24" viewBox="0 0 24 24" fill="#1DB954" xmlns="http://www.w3.org/2000/svg">
-                   <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.496 17.306c-.215.353-.675.465-1.028.249-2.853-1.743-6.444-2.138-10.672-1.171-.403.092-.809-.163-.902-.566-.092-.403.163-.809.566-.902 4.629-1.058 8.591-.617 11.787 1.336.353.215.465.675.249 1.028zm1.464-3.259c-.271.44-.848.577-1.288.307-3.264-2.007-8.242-2.59-12.103-1.417-.492.15-1.018-.127-1.168-.619-.15-.492.127-1.018.619-1.168 4.417-1.34 9.904-.69 13.633 1.601.44.27.577.847.307 1.288zm.139-3.414c-3.914-2.324-10.364-2.539-14.131-1.393-.601.182-1.235-.164-1.417-.765-.182-.601.164-1.235.765-1.417 4.321-1.312 11.439-1.055 15.955 1.625.54.32.716 1.017.396 1.557-.32.541-1.017.717-1.557.396-.007 0-.007 0 0 0z"/>
-                 </svg>
-                 <button style={{ background: 'white', borderRadius: '50%', width: '32px', height: '32px', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>▶</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 5. Client Success Stories */}
       <section className="portfolioSection" style={{ marginTop: '80px', marginBottom: '80px' }}>

@@ -3,6 +3,8 @@
 import styles from "./blog.module.css";
 import Link from "next/link";
 import { useState } from "react";
+import Newsletter from "../../components/Newsletter";
+
 
 const blogPosts = [
   {
@@ -128,24 +130,9 @@ export default function Blog() {
 
         {/* Sidebar: Newsletter */}
         <aside className={styles.sidebar}>
-          <p className={styles.sidebarTitle}>
-            Want more insights, faster, straight to <strong>your inbox?</strong>
-          </p>
-          <form className={styles.sidebarForm}>
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
-              className={styles.sidebarInput}
-            />
-            <button type="submit" className={styles.sidebarBtn}>Subscribe</button>
-          </form>
-          <div className={styles.sidebarStats}>
-            <p><strong>2122+</strong> Free ideas given since 2020.</p>
-            <p style={{ marginTop: '12px', color: '#666', fontSize: '0.85rem' }}>
-              Join <strong>147,135+</strong> to get your creative juices flowing.
-            </p>
-          </div>
+          <Newsletter variant="sidebar" />
         </aside>
+
       </div>
     </div>
   );
