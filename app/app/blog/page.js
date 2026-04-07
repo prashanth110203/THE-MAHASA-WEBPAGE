@@ -8,28 +8,39 @@ import Newsletter from "../../components/Newsletter";
 
 const blogPosts = [
   {
-    title: "Clinical Data Auditing: The ISO 22772 Playbook",
-    subtitle: "How we're ensuring 99.9% uptime for automated audit logs in major clinics.",
-    slug: "iso-22772-clinical-auditing",
-    category: "Healthcare"
+    title: "HL7 v2 Integration in Modern Hybrid Clouds",
+    subtitle: "A practical guide to securing legacy clinical message flows in AWS and Azure.",
+    slug: "hl7-v2-hybrid-cloud",
+    category: "Healthcare",
+    subCategory: "HL7"
   },
   {
-    title: "The EHR Interoperability Gap: Why FHIR is Not Enough",
-    subtitle: "Navigating the complexities of legacy system data mapping in 2026.",
-    slug: "ehr-interoperability-gap",
-    category: "Healthcare"
+    title: "FHIR R5 for Patient-Centric App Development",
+    subtitle: "Leveraging resources for real-time medication and diagnostic tracking.",
+    slug: "fhir-r5-patient-apps",
+    category: "Healthcare",
+    subCategory: "FHIR"
   },
   {
-    title: "Predicting Port Congestion with Logis-Chain AI",
-    subtitle: "Scaling to 10M packages with real-time forecasters and deep SCM integration.",
-    slug: "logis-chain-ai-congestion",
-    category: "Logistics"
+    title: "Global Interoperability: The XDS vs. FHIR Debate",
+    subtitle: "Comparing architectures for large-scale health information exchange.",
+    slug: "xds-vs-fhir-interoperability",
+    category: "Healthcare",
+    subCategory: "Interoperability"
   },
   {
-    title: "Solving Last-Mile Delivery with Autonomous Drone Hubs",
-    subtitle: "How localized micro-fulfillment is cutting delivery costs by 40%.",
-    slug: "last-mile-drone-hubs",
-    category: "Logistics"
+    title: "EHR/EMR UX: Design Patterns for Clinician Efficiency",
+    subtitle: "Reducing documentation time through cognitive-load-aware interface design.",
+    slug: "ehr-emr-ux-patterns",
+    category: "Healthcare",
+    subCategory: "EHR/EMR Systems"
+  },
+  {
+    title: "Healthcare Data Exchange: The Future of CDAs",
+    subtitle: "Transitioning from document-based exchange to discrete data APIs.",
+    slug: "future-of-cda-data-exchange",
+    category: "Healthcare",
+    subCategory: "Healthcare Data Exchange"
   },
   {
     title: "The ISO 20022 Migration Workbook",
@@ -54,37 +65,36 @@ const blogPosts = [
     subtitle: "How the next billion-dollar company will be built by a team of one.",
     slug: "scaling-solo-founders-ai",
     category: "AI Strategy"
-  },
-  {
-    title: "The 0 to $1M Content Engine for Vertical SaaS",
-    subtitle: "Building a high-impact distribution channel without a massive marketing budget.",
-    slug: "zero-to-1m-content-engine",
-    category: "Growth"
-  },
-  {
-    title: "Vertical SaaS: Why Narrow is the New Broad",
-    subtitle: "How focusing on niche industries like Logistics leads to higher LTV.",
-    slug: "vertical-saas-advantage",
-    category: "Growth"
   }
 ];
 
 const categoryDescriptions = {
-  All: "Strategic insights across Healthcare, Logistics, Banking, and AI Growth.",
+  All: "Strategic insights across Healthcare, Banking, and AI Strategy.",
   Healthcare: "Building traceable, interoperable, and secure clinical systems for the next generation of patient care.",
-  Logistics: "Orchestrating complex global supply chains with real-time AI and autonomous logistics frameworks.",
   Banking: "Modernizing global financial infrastructure through ISO 20022 migration and CBDC readiness.",
-  "AI Strategy": "Implementing governance and orchestration layers to scale solo-founders and enterprise AI.",
-  Growth: "Developing high-impact distribution engines and vertical SaaS models for niche industry dominance."
+  "AI Strategy": "Implementing governance and orchestration layers to scale solo-founders and enterprise AI."
 };
 
 export default function Blog() {
-  const categories = ["All", "Healthcare", "Logistics", "Banking", "AI Strategy", "Growth"];
+  const categories = ["All", "Healthcare", "Banking", "AI Strategy"];
+  const healthcareSubCategories = ["All", "HL7", "FHIR", "Interoperability", "EHR/EMR Systems", "Healthcare Data Exchange"];
+  
   const [activeCategory, setActiveCategory] = useState("All");
+  const [activeSubCategory, setActiveSubCategory] = useState("All");
 
-  const filteredPosts = activeCategory === "All" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === activeCategory);
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat);
+    setActiveSubCategory("All"); // Reset sub-category when main category changes
+  };
+
+  const filteredPosts = blogPosts.filter(post => {
+    if (activeCategory === "All") return true;
+    if (post.category !== activeCategory) return false;
+    if (activeCategory === "Healthcare" && activeSubCategory !== "All") {
+      return post.subCategory === activeSubCategory;
+    }
+    return true;
+  });
 
   return (
     <div className={styles.blogContainer}>
@@ -97,20 +107,39 @@ export default function Blog() {
           <button 
             key={cat} 
             className={`${styles.filterBtn} ${activeCategory === cat ? styles.active : ''}`}
-            onClick={() => setActiveCategory(cat)}
+            onClick={() => handleCategoryChange(cat)}
           >
             {cat}
           </button>
         ))}
       </div>
 
+      {activeCategory === "Healthcare" && (
+        <div className={styles.subFilterBar}>
+          {healthcareSubCategories.map((sub) => (
+            <button 
+              key={sub} 
+              className={`${styles.subFilterBtn} ${activeSubCategory === sub ? styles.subActive : ''}`}
+              onClick={() => setActiveSubCategory(sub)}
+            >
+              {sub}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className={styles.blogLayout}>
         {/* Main Content: Post List */}
         <div className={styles.postList}>
           <div className={styles.domainOverview}>
-            <p>{categoryDescriptions[activeCategory]}</p>
+            <p>
+              {activeCategory === "Healthcare" && activeSubCategory !== "All"
+                ? `Deep-dive into ${activeSubCategory} standards and frameworks.`
+                : categoryDescriptions[activeCategory]
+              }
+            </p>
           </div>
-          
+
           {filteredPosts.length > 0 ? (
             filteredPosts.map((post) => (
               <article key={post.slug} className={styles.postCard}>

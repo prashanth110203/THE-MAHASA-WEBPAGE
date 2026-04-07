@@ -147,9 +147,9 @@ export default function Contact() {
             <div style={{ marginBottom: '32px' }}>
               <h4 style={{ fontSize: '1.2rem', marginBottom: '8px' }}>Follow us</h4>
               <div style={{ display: 'flex', gap: '20px', marginTop: '12px' }}>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" style={{ textDecoration: 'underline', color: '#000', fontWeight: '600' }}>LinkedIn</a>
-                <a href="https://twitter.com" target="_blank" rel="noopener" style={{ textDecoration: 'underline', color: '#000', fontWeight: '600' }}>Twitter</a>
-                <a href="https://youtube.com" target="_blank" rel="noopener" style={{ textDecoration: 'underline', color: '#000', fontWeight: '600' }}>YouTube</a>
+                <a href="https://www.linkedin.com/company/themahasa" target="_blank" rel="noopener" style={{ textDecoration: 'underline', color: '#000', fontWeight: '600' }}>LinkedIn</a>
+                <a href="https://www.instagram.com/themahasa1/" target="_blank" rel="noopener" style={{ textDecoration: 'underline', color: '#000', fontWeight: '600' }}>Instagram</a>
+                <a href="https://www.youtube.com/@Mahasa1" target="_blank" rel="noopener" style={{ textDecoration: 'underline', color: '#000', fontWeight: '600' }}>YouTube</a>
               </div>
             </div>
           </div>

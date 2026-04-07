@@ -7,10 +7,9 @@ export default function Footer() {
       <div className={styles.container}>
         <h4>Find and follow me over here</h4>
         <ul className={styles.socialList}>
-          <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-          <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-          <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@Mahasa1" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/company/themahasa" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/themahasa1/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
         <p className={styles.copyright}>© THE MAHASA {new Date().getFullYear()}</p>
       </div>

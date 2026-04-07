@@ -78,6 +78,38 @@
   border-color: #145DD1;
 }
 
+.subFilterBar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+.subFilterBtn {
+  background: transparent;
+  border: 1px solid #eee;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #777;
+}
+
+.subFilterBtn:hover {
+  border-color: #145DD1;
+  color: #145DD1;
+}
+
+.subFilterBtn.subActive {
+  background: #f0f7ff;
+  border-color: #145DD1;
+  color: #145DD1;
+  font-weight: 600;
+}
+
 .postList {
   display: flex;
   flex-direction: column;
